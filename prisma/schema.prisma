@@ -1,0 +1,207 @@
+// Prisma Schema for Ethiopian Merkato Marketplace Platform
+// Modeled for PostgreSQL / Enterprise Multi-Warehouse Commerce
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+enum Role {
+  SUPER_ADMIN
+  STORE_OWNER
+  BUYER
+}
+
+enum OrderStatus {
+  SUBMITTED
+  VENDOR_VERIFICATION
+  ADMIN_APPROVAL
+  DISPATCHED
+  DELIVERED
+  REJECTED
+}
+
+enum PaymentMethod {
+  TELEBIRR
+  CBE_BIRR
+  CHAPA
+  CASH_ON_DELIVERY
+}
+
+enum PaymentStatus {
+  PENDING_VERIFICATION
+  APPROVED
+  REJECTED
+  REFUNDED
+}
+
+enum NotificationType {
+  ORDER_STATUS
+  LOW_STOCK
+  FLASH_DEAL
+  PAYMENT_VERIFIED
+  SYSTEM_ALERT
+}
+
+model User {
+  id            String         @id @default(uuid())
+  email         String         @unique
+  passwordHash  String
+  name          String
+  phone         String?
+  role          Role           @default(BUYER)
+  avatar        String?
+  stores        Store[]        @relation("StoreOwner")
+  orders        Order[]        @relation("BuyerOrders")
+  cartItems     CartItem[]
+  notifications Notification[]
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+}
+
+model Store {
+  id             String       @id @default(uuid())
+  name           String
+  nameAmharic    String?
+  ownerId        String
+  owner          User         @relation("StoreOwner", fields: [ownerId], references: [id])
+  stallNumber    String       // e.g. "DT-402", "SB-118"
+  districtTera   String       // e.g. "Dubai Tera", "Sebategna", "Bomb Tera", "Shema Tera"
+  latitude       Float        // Addis Ababa Merkato coordinates (e.g. 9.0305)
+  longitude      Float        // e.g. 38.7392
+  phone          String
+  isApproved     Boolean      @default(true)
+  rating         Float        @default(4.8)
+  description    String?
+  warehouses     Warehouse[]
+  products       Product[]
+  orders         Order[]
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+}
+
+model Warehouse {
+  id          String      @id @default(uuid())
+  name        String      // e.g. "Dubai Tera Warehouse #3", "Sebategna Basement Depot"
+  code        String      // e.g. "WH-DT3", "WH-SB1"
+  location    String      // Specific Merkato alley / building
+  storeId     String
+  store       Store       @relation(fields: [storeId], references: [id], onDelete: Cascade)
+  capacity    Int         @default(1000)
+  inventories Inventory[]
+  createdAt   DateTime    @default(now())
+}
+
+model Product {
+  id             String       @id @default(uuid())
+  storeId        String
+  store          Store        @relation(fields: [storeId], references: [id], onDelete: Cascade)
+  title          String
+  titleAmharic   String?
+  description    String
+  category       String       // "Coffee & Spices", "Traditional Textiles", "Electronics", "Leather & Crafts", "Hardware"
+  basePrice      Float        // in Ethiopian Birr (ETB)
+  salePrice      Float?       // discount price during flash sales
+  isFlashDeal    Boolean      @default(false)
+  flashEndAt     DateTime?
+  maxOrderLimit  Int          @default(10) // Max units per customer (Module D)
+  minOrderLimit  Int          @default(1)  // Min units for wholesale (Module D)
+  sku            String       @unique
+  imageUrl       String
+  inventories    Inventory[]
+  cartItems      CartItem[]
+  orderItems     OrderItem[]
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+}
+
+model Inventory {
+  id                 String    @id @default(uuid())
+  productId          String
+  product            Product   @relation(fields: [productId], references: [id], onDelete: Cascade)
+  warehouseId        String
+  warehouse          Warehouse @relation(fields: [warehouseId], references: [id], onDelete: Cascade)
+  stockQty           Int       @default(0)
+  lowStockThreshold  Int       @default(10) // Module C stock warning trigger
+  allocatedQty       Int       @default(0)  // Held for unfulfilled orders
+  updatedAt          DateTime  @updatedAt
+
+  @@unique([productId, warehouseId])
+}
+
+model CartItem {
+  id          String    @id @default(uuid())
+  userId      String
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  productId   String
+  product     Product   @relation(fields: [productId], references: [id], onDelete: Cascade)
+  quantity    Int       @default(1)
+  warehouseId String?
+  createdAt   DateTime  @default(now())
+}
+
+model Order {
+  id               String               @id @default(uuid())
+  orderNumber      String               @unique // e.g. "MRK-2026-8492"
+  buyerId          String
+  buyer            User                 @relation("BuyerOrders", fields: [buyerId], references: [id])
+  storeId          String
+  store            Store                @relation(fields: [storeId], references: [id])
+  status           OrderStatus          @default(SUBMITTED)
+  paymentMethod    PaymentMethod        @default(TELEBIRR)
+  paymentStatus    PaymentStatus        @default(PENDING_VERIFICATION)
+  subtotal         Float
+  vatAmount        Float                // 15% Ethiopian VAT
+  deliveryFee      Float
+  deliveryZone     String               // "Bole", "Kazanchis", "Piassa", "Merkato Store Pickup", etc.
+  totalAmount      Float
+  paymentProofRef  String?              // Telebirr Txn ID / CBE Ref
+  customerNotes    String?
+  items            OrderItem[]
+  transactions     PaymentTransaction[]
+  createdAt        DateTime             @default(now())
+  updatedAt        DateTime             @updatedAt
+}
+
+model OrderItem {
+  id          String    @id @default(uuid())
+  orderId     String
+  order       Order     @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId   String
+  product     Product   @relation(fields: [productId], references: [id])
+  warehouseId String
+  quantity    Int
+  unitPrice   Float
+  subtotal    Float
+}
+
+model Notification {
+  id        String           @id @default(uuid())
+  userId    String?
+  user      User?            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  storeId   String?
+  role      Role?
+  title     String
+  message   String
+  type      NotificationType
+  isRead    Boolean          @default(false)
+  linkUrl   String?
+  createdAt DateTime         @default(now())
+}
+
+model PaymentTransaction {
+  id             String        @id @default(uuid())
+  orderId        String
+  order          Order         @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  provider       PaymentMethod
+  transactionRef String        @unique
+  amount         Float
+  status         PaymentStatus @default(PENDING_VERIFICATION)
+  payerPhone     String?
+  verifiedAt     DateTime?
+  createdAt      DateTime      @default(now())
+}

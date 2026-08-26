@@ -1,0 +1,6 @@
+{
+  "name": "Merkato Marketplace Addis Ababa",
+  "description": "Full-stack Ethiopian Merkato marketplace with multi-warehouse inventory, Telebirr/CBE payments, role-based dashboards, flash sales, and interactive stall map.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
