@@ -204,41 +204,388 @@ export const INITIAL_WAREHOUSES = [
 ];
 
 export const INITIAL_PRODUCTS = [
+  // Products from AliExpress Screenshot
+  {
+    id: "prod-ali-skull-hat",
+    storeId: "store-shema-tera-textiles",
+    title: "Sy Skull Hat Embroidered Knitted Hat Trendy Brand Street Pullover Hat",
+    titleAmharic: "የጥልፍ ስራ የራስ ቆብ ለወንዶች እና ለሴቶች",
+    description: "Trendy street brand pullover skull beanie with premium cotton knit embroidery. Elastic fit, breathable, windproof.",
+    category: "Apparel & Accessories",
+    basePrice: 535.49,
+    salePrice: 410.34,
+    savingsText: "Save ETB125.15",
+    coinDiscount: "Extra 5% off with coins",
+    rating: 5.0,
+    reviewCount: 491,
+    isFlashDeal: true,
+    flashEndHours: 9,
+    maxOrderLimit: 5,
+    minOrderLimit: 1,
+    sku: "ALI-HAT-SKL-001",
+    imageUrl: "https://images.unsplash.com/photo-1576871337632-b9aef4c17ab9?w=600&auto=format&fit=crop&q=80",
+    inventories: [
+      { warehouseId: "wh-st-01", stockQty: 180, lowStockThreshold: 20, allocatedQty: 12 }
+    ]
+  },
+  {
+    id: "prod-ali-beard-growth-oil",
+    storeId: "store-merkato-spices",
+    title: "Powerful Beard Growth Oil for Men Hair Growth Essential Oil Natural Herb Fast Action",
+    titleAmharic: "የጢም ማሳደጊያ ተፈጥሯዊ የቅባት ቅልቅል",
+    description: "Organic botanical formula with biotin, argan oil, and ginseng extract to stimulate facial hair follicles and thicken beard growth.",
+    category: "Beauty & Health",
+    basePrice: 599.00,
+    salePrice: 535.49,
+    savingsText: "Extra 5% off with coins",
+    coinDiscount: "Extra 5% off with coins",
+    rating: 5.0,
+    reviewCount: 176,
+    isFlashDeal: false,
+    maxOrderLimit: 10,
+    minOrderLimit: 1,
+    sku: "ALI-BEA-OIL-002",
+    imageUrl: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=600&auto=format&fit=crop&q=80",
+    inventories: [
+      { warehouseId: "wh-bb-01", stockQty: 95, lowStockThreshold: 15, allocatedQty: 4 }
+    ]
+  },
+  {
+    id: "prod-ali-mini-flashlight",
+    storeId: "store-dubai-tera-electronics",
+    title: "230 High Lumens Type-C Mini Flashlight with Lanyard Plug Waterproof Pocket Torch",
+    titleAmharic: "አነስተኛ ኃይለኛ የኪስ ቶርች በታይፕ-ሲ ቻርጅ የሚደረግ",
+    description: "Ultra-compact EDC key-chain flashlight. 230 Lumens output, USB-C fast charging, IPX6 water resistance, magnetic base.",
+    category: "Electronics",
+    basePrice: 199.00,
+    salePrice: 144.86,
+    savingsText: "Top SuperDeal",
+    coinDiscount: "Extra 2% off with coins",
+    rating: 5.0,
+    reviewCount: 500,
+    isFlashDeal: true,
+    flashEndHours: 6,
+    maxOrderLimit: 8,
+    minOrderLimit: 1,
+    sku: "ALI-ELE-FLS-003",
+    imageUrl: "https://images.unsplash.com/photo-1517524008697-84bbe3c3fd98?w=600&auto=format&fit=crop&q=80",
+    inventories: [
+      { warehouseId: "wh-dt-01", stockQty: 320, lowStockThreshold: 40, allocatedQty: 25 }
+    ]
+  },
+  {
+    id: "prod-ali-facial-beard-serum",
+    storeId: "store-merkato-spices",
+    title: "50ml Facial Hair Growth Beard Growth Essential Oil Man Mustache Grooming Serum",
+    titleAmharic: "50 ሚሊ የፂም እና የፊት ፀጉር ማሳደጊያ ሰረም",
+    description: "Nourishing 50ml essential grooming serum for thicker mustache and beard growth without irritation. 100% pure herbal extracts.",
+    category: "Beauty & Health",
+    basePrice: 535.49,
+    salePrice: 476.59,
+    savingsText: "Save ETB58.90",
+    coinDiscount: "Extra 4% off with coins",
+    rating: 5.0,
+    reviewCount: 268,
+    isFlashDeal: false,
+    maxOrderLimit: 10,
+    minOrderLimit: 1,
+    sku: "ALI-BEA-SRM-004",
+    imageUrl: "https://images.unsplash.com/photo-1608248597359-05244589d81d?w=600&auto=format&fit=crop&q=80",
+    inventories: [
+      { warehouseId: "wh-bb-01", stockQty: 110, lowStockThreshold: 20, allocatedQty: 8 }
+    ]
+  },
+  {
+    id: "prod-ali-men-grooming-set",
+    storeId: "store-dubai-tera-electronics",
+    title: "Men Grooming Tool Set High Power Trimming Device with Precision Clipper Heads",
+    titleAmharic: "የወንዶች የፀጉር እና የፂም መላጫ መሳሪያ ስብስብ",
+    description: "Cordless titanium blade hair clipper and detail trimmer with LCD battery indicator, 4 limit combs, cleaning brush, and lubricating oil.",
+    category: "Beauty & Health",
+    basePrice: 3450.00,
+    salePrice: 2970.92,
+    savingsText: "Extra 3% off with coins",
+    coinDiscount: "Extra 3% off with coins",
+    rating: 5.0,
+    reviewCount: 8,
+    isFlashDeal: false,
+    maxOrderLimit: 4,
+    minOrderLimit: 1,
+    sku: "ALI-GRO-SET-005",
+    imageUrl: "https://images.unsplash.com/photo-1621607512214-68297480165e?w=600&auto=format&fit=crop&q=80",
+    inventories: [
+      { warehouseId: "wh-dt-01", stockQty: 45, lowStockThreshold: 10, allocatedQty: 3 }
+    ]
+  },
+  {
+    id: "prod-ali-crestar-clogs",
+    storeId: "store-military-tera-leather",
+    title: "Crestar Fashion Clogs Slippers For Women Classic Suede Casual Platform Mules",
+    titleAmharic: "የሴቶች ፋሽን ክሎግስ ጫማ ከስዌድ ቆዳ የተሰራ",
+    description: "Classic cork footbed suede leather clogs with adjustable metallic buckle. Ergonomic arch support and anti-slip rubber outsole.",
+    category: "Shoes & Bags",
+    basePrice: 7363.04,
+    salePrice: 3313.37,
+    savingsText: "Save ETB4,049.67",
+    coinDiscount: "Extra 5% off with coins",
+    rating: 5.0,
+    reviewCount: 800,
+    isFlashDeal: true,
+    flashEndHours: 11,
+    maxOrderLimit: 3,
+    minOrderLimit: 1,
+    sku: "ALI-SHO-CLG-006",
+    imageUrl: "https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=600&auto=format&fit=crop&q=80",
+    inventories: [
+      { warehouseId: "wh-mt-01", stockQty: 60, lowStockThreshold: 12, allocatedQty: 5 }
+    ]
+  },
+  {
+    id: "prod-ali-shockproof-phone-case",
+    storeId: "store-dubai-tera-electronics",
+    title: "Shockproof Bumper Matte Kickstand Holder Case for iPhone 15/16 Pro Max Heavy Duty",
+    titleAmharic: "ለአይፎን ስልኮች ጠንካራ መከላከያ ከስታንድ ጋር",
+    description: "Military-grade drop tested armor case with 360-degree rotating magnetic kickstand ring holder and camera sliding cover.",
+    category: "Electronics",
+    basePrice: 884.47,
+    salePrice: 619.13,
+    savingsText: "Save ETB265.34",
+    coinDiscount: "Extra 2% off with coins",
+    rating: 5.0,
+    reviewCount: 4000,
+    isFlashDeal: false,
+    maxOrderLimit: 10,
+    minOrderLimit: 1,
+    sku: "ALI-PHO-CSE-007",
+    imageUrl: "https://images.unsplash.com/photo-1601784551446-20c9e07cdbdb?w=600&auto=format&fit=crop&q=80",
+    inventories: [
+      { warehouseId: "wh-dt-01", stockQty: 450, lowStockThreshold: 50, allocatedQty: 30 }
+    ]
+  },
+  {
+    id: "prod-ali-ai-smart-glasses",
+    storeId: "store-dubai-tera-electronics",
+    title: "8K HD AI Motorcycle Smart Glasses AI Translation Hands-Free Camera Sunglasses",
+    titleAmharic: "8K ስማርት መነፅር ከድምጽ ተርጓሚ እና ካሜራ ጋር",
+    description: "Polarized UV400 smart audio & video sunglasses with built-in dual microphone, open-ear Bluetooth speakers, and real-time voice translation.",
+    category: "Electronics",
+    basePrice: 2757.83,
+    salePrice: 1360.84,
+    savingsText: "⚡ New shoppers save ETB1,396.99",
+    coinDiscount: "Extra 5% off with coins",
+    rating: 5.0,
+    reviewCount: 378,
+    isFlashDeal: true,
+    flashEndHours: 8,
+    maxOrderLimit: 2,
+    minOrderLimit: 1,
+    sku: "ALI-ELE-GLS-008",
+    imageUrl: "https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=600&auto=format&fit=crop&q=80",
+    inventories: [
+      { warehouseId: "wh-dt-01", stockQty: 28, lowStockThreshold: 8, allocatedQty: 2 }
+    ]
+  },
+  {
+    id: "prod-ali-human-hair-wig",
+    storeId: "store-shema-tera-textiles",
+    title: "13x4 HD Lace Human Hair Wig Brazilian Straight Human Hair Frontal Wigs for Black Women",
+    titleAmharic: "የብራዚል የሰው ፀጉር ዊግ 13x4 ሌስ",
+    description: "100% Unprocessed virgin Brazilian human hair wig with pre-plucked natural hairline, bleached knots, and 180% dense HD transparent lace.",
+    category: "Beauty & Health",
+    basePrice: 10790.20,
+    salePrice: 3992.37,
+    savingsText: "Save ETB6,797.83",
+    coinDiscount: "Extra 4% off with coins",
+    rating: 5.0,
+    reviewCount: 1000,
+    isFlashDeal: true,
+    flashEndHours: 14,
+    maxOrderLimit: 2,
+    minOrderLimit: 1,
+    sku: "ALI-WIG-BRZ-009",
+    imageUrl: "https://images.unsplash.com/photo-1562887189-e5d078343de4?w=600&auto=format&fit=crop&q=80",
+    inventories: [
+      { warehouseId: "wh-st-01", stockQty: 35, lowStockThreshold: 6, allocatedQty: 1 }
+    ]
+  },
+  {
+    id: "prod-ali-pearl-acrylic-bag",
+    storeId: "store-military-tera-leather",
+    title: "Pearl Bead Bag With Feather Fur Designer Brand Clear Acrylic Box Evening Clutch",
+    titleAmharic: "የሉል እና የላባ ዲዛይነር የሴቶች የእጅ ቦርሳ",
+    description: "Hand-strung faux pearl beaded handbag with genuine marabou feather trim, magnetic acrylic frame, and detachable metallic shoulder chain.",
+    category: "Shoes & Bags",
+    basePrice: 8500.00,
+    salePrice: 7114.57,
+    savingsText: "Exclusive Luxury Edition",
+    coinDiscount: "Extra 3% off with coins",
+    rating: 5.0,
+    reviewCount: 196,
+    isFlashDeal: false,
+    maxOrderLimit: 2,
+    minOrderLimit: 1,
+    sku: "ALI-BAG-PRL-010",
+    imageUrl: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=600&auto=format&fit=crop&q=80",
+    inventories: [
+      { warehouseId: "wh-mt-01", stockQty: 15, lowStockThreshold: 4, allocatedQty: 0 }
+    ]
+  },
+  {
+    id: "prod-ali-diamond-watch-women",
+    storeId: "store-dubai-tera-electronics",
+    title: "New Luxury Shiny Diamond Watch for Women Elegant Bracelet Quartz Wristwatch",
+    titleAmharic: "የሴቶች የዳይመንድ እና የወርቅ ቀለም ክላሲክ ሰዓት",
+    description: "Starlight crystal bezel with stainless steel mesh strap, scratch-resistant mineral crystal glass, and Japanese quartz movement.",
+    category: "Jewelry & Watches",
+    basePrice: 894.27,
+    salePrice: 643.82,
+    savingsText: "⚡ New shoppers save ETB250.45",
+    coinDiscount: "Extra 5% off with coins",
+    rating: 5.0,
+    reviewCount: 339,
+    isFlashDeal: false,
+    maxOrderLimit: 5,
+    minOrderLimit: 1,
+    sku: "ALI-WAT-DMD-011",
+    imageUrl: "https://images.unsplash.com/photo-1524805444758-089113d48a6d?w=600&auto=format&fit=crop&q=80",
+    inventories: [
+      { warehouseId: "wh-dt-01", stockQty: 85, lowStockThreshold: 15, allocatedQty: 6 }
+    ]
+  },
+  {
+    id: "prod-ali-rfid-smart-wallet",
+    storeId: "store-military-tera-leather",
+    title: "Rfid Smart Wallet Card Holder Metal Thin Slim Men Women Minimalist Pop-up Card Case",
+    titleAmharic: "ቀጭን የብረት የኪስ ዋሌት ከካርድ መከላከያ ጋር",
+    description: "Aviation aluminum card protector with quick-eject sliding trigger button. Blocks RFID skimming frequencies to secure bank cards.",
+    category: "Shoes & Bags",
+    basePrice: 350.00,
+    salePrice: 208.57,
+    savingsText: "Extra 5% off with coins",
+    coinDiscount: "Extra 5% off with coins",
+    rating: 5.0,
+    reviewCount: 288,
+    isFlashDeal: true,
+    flashEndHours: 5,
+    maxOrderLimit: 10,
+    minOrderLimit: 1,
+    sku: "ALI-WAL-RFD-012",
+    imageUrl: "https://images.unsplash.com/photo-1627123424574-724758594e93?w=600&auto=format&fit=crop&q=80",
+    inventories: [
+      { warehouseId: "wh-mt-01", stockQty: 210, lowStockThreshold: 30, allocatedQty: 18 }
+    ]
+  },
+  {
+    id: "prod-ali-powerbank-diy-shell",
+    storeId: "store-dubai-tera-electronics",
+    title: "T21 Battery Storage Box 21*18650 with Flashlight Power Bank DIY Fast Charging Shell",
+    titleAmharic: "T21 ትልቅ አቅም ያለው የፓወር ባንክ ኬዝ ከቶርች ጋር",
+    description: "High capacity 21-cell battery bank enclosure supporting QC3.0 and PD fast charging with dual LED emergency lights and digital display.",
+    category: "Electronics",
+    basePrice: 4110.45,
+    salePrice: 2283.77,
+    savingsText: "Save ETB1,826.68",
+    coinDiscount: "Extra 3% off with coins",
+    rating: 5.0,
+    reviewCount: 500,
+    isFlashDeal: false,
+    maxOrderLimit: 3,
+    minOrderLimit: 1,
+    sku: "ALI-BAT-T21-013",
+    imageUrl: "https://images.unsplash.com/photo-1609592807904-8973b069d12d?w=600&auto=format&fit=crop&q=80",
+    inventories: [
+      { warehouseId: "wh-dt-01", stockQty: 64, lowStockThreshold: 10, allocatedQty: 4 }
+    ]
+  },
+  {
+    id: "prod-ali-cross-pendant-set",
+    storeId: "store-shema-tera-textiles",
+    title: "3pcs Set Men's Fashion Alloy Jewelry Cross Pendant Chain Hip Hop Streetwear",
+    titleAmharic: "3 በ 1 የወንዶች የፋሽን መስቀል ሀብል ስብስብ",
+    description: "Triple layered stainless steel hip hop chain set with polished cross pendant. Non-tarnish and hypoallergenic.",
+    category: "Jewelry & Watches",
+    basePrice: 469.31,
+    salePrice: 310.47,
+    savingsText: "⚡ New shoppers save ETB158.84",
+    coinDiscount: "Extra 4% off with coins",
+    rating: 5.0,
+    reviewCount: 500,
+    isFlashDeal: false,
+    maxOrderLimit: 10,
+    minOrderLimit: 1,
+    sku: "ALI-JEW-CRS-014",
+    imageUrl: "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=600&auto=format&fit=crop&q=80",
+    inventories: [
+      { warehouseId: "wh-st-01", stockQty: 140, lowStockThreshold: 20, allocatedQty: 10 }
+    ]
+  },
+  {
+    id: "prod-ali-facial-hair-remover",
+    storeId: "store-dubai-tera-electronics",
+    title: "Facial Hair Remover for Women - as Seen on TV Painless Flawless Electric Trimmer",
+    titleAmharic: "የሴቶች የፊት ፀጉር ማስወገጃ ኤሌክትሪክ መሳሪያ",
+    description: "18K gold-plated hypoallergenic head for painless precision hair removal on lip, chin, and cheeks with built-in LED light.",
+    category: "Beauty & Health",
+    basePrice: 260.00,
+    salePrice: 187.43,
+    savingsText: "Extra 6% off with coins",
+    coinDiscount: "Extra 6% off with coins",
+    rating: 5.0,
+    reviewCount: 399,
+    isFlashDeal: false,
+    maxOrderLimit: 6,
+    minOrderLimit: 1,
+    sku: "ALI-BEA-RMV-015",
+    imageUrl: "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=600&auto=format&fit=crop&q=80",
+    inventories: [
+      { warehouseId: "wh-dt-01", stockQty: 175, lowStockThreshold: 25, allocatedQty: 15 }
+    ]
+  },
+  {
+    id: "prod-ali-anti-spy-glass",
+    storeId: "store-dubai-tera-electronics",
+    title: "1-5Pcs Anti spy Tempered Glass For iPhone 17Pro Max 16 15 Privacy Screen Protector",
+    titleAmharic: "አንቲ ስፓይ የአይፎን ስክሪን ፕሮቴክተር (28 ዲግሪ ግላዊነት)",
+    description: "28-degree privacy angle tempered glass protector with 9H hardness, oleophobic coating, and edge-to-edge full coverage.",
+    category: "Electronics",
+    basePrice: 652.77,
+    salePrice: 530.30,
+    savingsText: "Save ETB122.47",
+    coinDiscount: "Extra 2% off with coins",
+    rating: 5.0,
+    reviewCount: 10000,
+    isFlashDeal: false,
+    maxOrderLimit: 20,
+    minOrderLimit: 1,
+    sku: "ALI-PHO-SPY-016",
+    imageUrl: "https://images.unsplash.com/photo-1565849904461-04a58ad377e0?w=600&auto=format&fit=crop&q=80",
+    inventories: [
+      { warehouseId: "wh-dt-01", stockQty: 800, lowStockThreshold: 100, allocatedQty: 45 }
+    ]
+  },
+
+  // Ethiopian Specialty Heritage Products
   {
     id: "prod-yirgacheffe-grade1",
     storeId: "store-abyssinia-coffee",
-    title: "Yirgacheffe Single-Origin Grade 1 Green / Roasted Beans (1kg)",
+    title: "Yirgacheffe Single-Origin Grade 1 Roasted Coffee Beans (1kg)",
     titleAmharic: "ይርጋጨፌ ደረጃ 1 ጥሬ / የተቆላ ቡና (1 ኪ.ግ)",
     description: "Exquisite floral jasmine notes with bright bergamot acidity and sweet honey finish. Harvested from 2,100m high-altitude volcanic soils in Gedeo zone.",
     category: "Coffee & Spices",
-    basePrice: 950,
-    salePrice: 780,
+    basePrice: 950.00,
+    salePrice: 780.00,
+    savingsText: "Save ETB170.00",
+    coinDiscount: "Extra 5% off with coins",
+    rating: 4.95,
+    reviewCount: 940,
     isFlashDeal: true,
     flashEndHours: 8,
-    maxOrderLimit: 3, // Flash deal constraint
+    maxOrderLimit: 3,
     minOrderLimit: 1,
     sku: "MRK-COF-YRG-001",
     imageUrl: "https://images.unsplash.com/photo-1587734195503-904fca47e0e9?w=600&auto=format&fit=crop&q=80",
     inventories: [
       { warehouseId: "wh-sb-01", stockQty: 45, lowStockThreshold: 15, allocatedQty: 4 }
-    ]
-  },
-  {
-    id: "prod-sidama-specialty",
-    storeId: "store-abyssinia-coffee",
-    title: "Sidama Bensa Anaerobic Natural Roasted Coffee (1kg)",
-    titleAmharic: "ሲዳማ ቤንሳ የተቆላ ቡና (1 ኪ.ግ)",
-    description: "Deep berry, red wine, and tropical stone fruit cup profile. Handpicked cherry selection dried on African raised beds.",
-    category: "Coffee & Spices",
-    basePrice: 850,
-    salePrice: null,
-    isFlashDeal: false,
-    maxOrderLimit: 10,
-    minOrderLimit: 1,
-    sku: "MRK-COF-SID-002",
-    imageUrl: "https://images.unsplash.com/photo-1559056199-641a0ac8b55e?w=600&auto=format&fit=crop&q=80",
-    inventories: [
-      { warehouseId: "wh-sb-01", stockQty: 62, lowStockThreshold: 20, allocatedQty: 2 }
     ]
   },
   {
@@ -248,8 +595,12 @@ export const INITIAL_PRODUCTS = [
     titleAmharic: "ባህላዊ የሸክላ ጀበና እና የሲኒ ስብስብ (12 እቃዎች)",
     description: "Authentic pit-fired black clay Jebena pot with traditional straw Rekebot mat and 6 decorative gold-rimmed Cini ceramic cups.",
     category: "Coffee & Spices",
-    basePrice: 1650,
-    salePrice: 1390,
+    basePrice: 1650.00,
+    salePrice: 1390.00,
+    savingsText: "Save ETB260.00",
+    coinDiscount: "Extra 3% off with coins",
+    rating: 4.90,
+    reviewCount: 312,
     isFlashDeal: true,
     flashEndHours: 12,
     maxOrderLimit: 2,
@@ -257,7 +608,7 @@ export const INITIAL_PRODUCTS = [
     sku: "MRK-CER-JEB-003",
     imageUrl: "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=600&auto=format&fit=crop&q=80",
     inventories: [
-      { warehouseId: "wh-sb-02", stockQty: 8, lowStockThreshold: 10, allocatedQty: 1 } // Low stock trigger!
+      { warehouseId: "wh-sb-02", stockQty: 8, lowStockThreshold: 10, allocatedQty: 1 }
     ]
   },
   {
@@ -267,8 +618,12 @@ export const INITIAL_PRODUCTS = [
     titleAmharic: "ልዩ የፀሐይ ደረቅ በርበሬ ቅመም (2 ኪ.ግ)",
     description: "Artisanal blend of organic Mareko red peppers roasted with ginger, garlic, korarima, rue, and cloves. Rich crimson color and deep aroma.",
     category: "Coffee & Spices",
-    basePrice: 1200,
-    salePrice: 990,
+    basePrice: 1200.00,
+    salePrice: 990.00,
+    savingsText: "Save ETB210.00",
+    coinDiscount: "Extra 5% off with coins",
+    rating: 4.88,
+    reviewCount: 650,
     isFlashDeal: true,
     flashEndHours: 6,
     maxOrderLimit: 4,
@@ -280,32 +635,18 @@ export const INITIAL_PRODUCTS = [
     ]
   },
   {
-    id: "prod-shiro-meda-bulk",
-    storeId: "store-merkato-spices",
-    title: "Organic Shiro Meda Powder - Wholesale Sack (5kg)",
-    titleAmharic: "ንፁህ የሽሮ ዱቄት - የጅምላ ከረጢት (5 ኪ.ግ)",
-    description: "Finely ground sun-split chickpea and broad bean flour enriched with 14 traditional Ethiopian herbs. Wholesale pack for families & restaurants.",
-    category: "Coffee & Spices",
-    basePrice: 2200,
-    salePrice: null,
-    isFlashDeal: false,
-    maxOrderLimit: 15,
-    minOrderLimit: 2, // Wholesale minimum limit!
-    sku: "MRK-SPC-SHR-005",
-    imageUrl: "https://images.unsplash.com/photo-1509358271058-acd22cc93898?w=600&auto=format&fit=crop&q=80",
-    inventories: [
-      { warehouseId: "wh-bb-01", stockQty: 14, lowStockThreshold: 15, allocatedQty: 3 } // Warning threshold
-    ]
-  },
-  {
     id: "prod-habesha-kemis-royal",
     storeId: "store-shema-tera-textiles",
     title: "Handwoven Royal Tibeb Habesha Kemis with Netela Scarf",
     titleAmharic: "በእጅ የተሸመነ የጥበብ ሀበሻ ቀሚስ ከነጠላ ጋር",
     description: "Mastercrafted 100% fine Shewa cotton featuring vibrant gold and emerald embroidered Tibeb neckline and sleeve borders. Includes double-layer Netela.",
-    category: "Traditional Textiles",
-    basePrice: 8500,
-    salePrice: 7200,
+    category: "Apparel & Accessories",
+    basePrice: 8500.00,
+    salePrice: 7200.00,
+    savingsText: "⚡ New shoppers save ETB1,300.00",
+    coinDiscount: "Extra 5% off with coins",
+    rating: 4.98,
+    reviewCount: 420,
     isFlashDeal: true,
     flashEndHours: 18,
     maxOrderLimit: 2,
@@ -313,62 +654,7 @@ export const INITIAL_PRODUCTS = [
     sku: "MRK-TEX-KEM-006",
     imageUrl: "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=600&auto=format&fit=crop&q=80",
     inventories: [
-      { warehouseId: "wh-st-01", stockQty: 5, lowStockThreshold: 6, allocatedQty: 0 } // Low stock
-    ]
-  },
-  {
-    id: "prod-traditional-gabi-cotton",
-    storeId: "store-shema-tera-textiles",
-    title: "Heavy Four-Layer Warm Woven Gabi Blanket",
-    titleAmharic: "ባለ 4 ድርብ ሞቃት ባህላዊ ጋቢ",
-    description: "Pure combed Ethiopian highland cotton woven in four soft, breathable layers with deep burgundy decorative border stripes.",
-    category: "Traditional Textiles",
-    basePrice: 3400,
-    salePrice: null,
-    isFlashDeal: false,
-    maxOrderLimit: 5,
-    minOrderLimit: 1,
-    sku: "MRK-TEX-GAB-007",
-    imageUrl: "https://images.unsplash.com/photo-1606760227091-3dd870d97f1d?w=600&auto=format&fit=crop&q=80",
-    inventories: [
-      { warehouseId: "wh-st-01", stockQty: 18, lowStockThreshold: 8, allocatedQty: 1 }
-    ]
-  },
-  {
-    id: "prod-solar-inverter-kit",
-    storeId: "store-dubai-tera-electronics",
-    title: "5kVA Smart Hybrid Solar Inverter + Pure Sine Wave Kit",
-    titleAmharic: "5kVA ስማርት ሃይብሪድ የሶላር ኢንቨርተር ኪት",
-    description: "Dual MPPT 48V solar charger controller, compatible with lithium & lead-acid banks. LCD monitoring display and surge protection.",
-    category: "Electronics",
-    basePrice: 42000,
-    salePrice: 37500,
-    isFlashDeal: true,
-    flashEndHours: 10,
-    maxOrderLimit: 2,
-    minOrderLimit: 1,
-    sku: "MRK-ELE-INV-008",
-    imageUrl: "https://images.unsplash.com/photo-1509391365360-2e959784a276?w=600&auto=format&fit=crop&q=80",
-    inventories: [
-      { warehouseId: "wh-dt-01", stockQty: 6, lowStockThreshold: 5, allocatedQty: 1 }
-    ]
-  },
-  {
-    id: "prod-solar-fm-radio",
-    storeId: "store-dubai-tera-electronics",
-    title: "Multi-Band FM/AM/SW Solar & Dynamo Emergency Radio",
-    titleAmharic: "በሶላር እና በሀይል የሚሰራ ሬዲዮ ከቶርች ጋር",
-    description: "High-sensitivity receiver with integrated solar panel, hand-crank generator, high-output LED flashlight, and 4000mAh USB powerbank.",
-    category: "Electronics",
-    basePrice: 1850,
-    salePrice: 1550,
-    isFlashDeal: false,
-    maxOrderLimit: 8,
-    minOrderLimit: 1,
-    sku: "MRK-ELE-RAD-009",
-    imageUrl: "https://images.unsplash.com/photo-1543083477-4f785aeafaa9?w=600&auto=format&fit=crop&q=80",
-    inventories: [
-      { warehouseId: "wh-dt-01", stockQty: 74, lowStockThreshold: 20, allocatedQty: 5 }
+      { warehouseId: "wh-st-01", stockQty: 5, lowStockThreshold: 6, allocatedQty: 0 }
     ]
   },
   {
@@ -377,9 +663,13 @@ export const INITIAL_PRODUCTS = [
     title: "Handcrafted Highland Leather Heritage Safari Boots",
     titleAmharic: "በእጅ የተሰራ የሀበሻ የቆዳ ጫማ",
     description: "Full-grain Ethiopian calf leather with Goodyear welted rubber lug sole. Hand-burnished cognac brown with reinforced double stitching.",
-    category: "Leather & Crafts",
-    basePrice: 4800,
-    salePrice: 3990,
+    category: "Shoes & Bags",
+    basePrice: 4800.00,
+    salePrice: 3990.00,
+    savingsText: "Save ETB810.00",
+    coinDiscount: "Extra 4% off with coins",
+    rating: 4.89,
+    reviewCount: 290,
     isFlashDeal: true,
     flashEndHours: 14,
     maxOrderLimit: 2,
@@ -391,39 +681,26 @@ export const INITIAL_PRODUCTS = [
     ]
   },
   {
-    id: "prod-leather-duffle-bag",
-    storeId: "store-military-tera-leather",
-    title: "Merkato Artisan Full-Grain Leather Weekender Duffle",
-    titleAmharic: "የቆዳ የጉዞ እና የስራ ቦርሳ",
-    description: "Solid brass hardware with YKK metal zippers and padded shoulder strap. Features shoe compartment and passport security sleeve.",
-    category: "Leather & Crafts",
-    basePrice: 5600,
-    salePrice: null,
-    isFlashDeal: false,
-    maxOrderLimit: 3,
-    minOrderLimit: 1,
-    sku: "MRK-LEA-DUF-011",
-    imageUrl: "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=600&auto=format&fit=crop&q=80",
-    inventories: [
-      { warehouseId: "wh-mt-01", stockQty: 9, lowStockThreshold: 8, allocatedQty: 1 }
-    ]
-  },
-  {
-    id: "prod-submersible-pump",
-    storeId: "store-bomb-tera-tools",
-    title: "Deep-Well Solar & Electric Submersible Water Pump (2.5HP)",
-    titleAmharic: "የውሃ መሳቢያ ፓምፕ ለግብርና እና ህንፃ (2.5HP)",
-    description: "Stainless steel impeller casing for deep boreholes up to 120m. Automatic thermal cutoff and corrosion-resistant copper winding.",
-    category: "Hardware",
-    basePrice: 19500,
-    salePrice: 17200,
-    isFlashDeal: false,
+    id: "prod-solar-inverter-kit",
+    storeId: "store-dubai-tera-electronics",
+    title: "5kVA Smart Hybrid Solar Inverter + Pure Sine Wave Kit",
+    titleAmharic: "5kVA ስማርት ሃይብሪድ የሶላር ኢንቨርተር ኪት",
+    description: "Dual MPPT 48V solar charger controller, compatible with lithium & lead-acid banks. LCD monitoring display and surge protection.",
+    category: "Electronics",
+    basePrice: 42000.00,
+    salePrice: 37500.00,
+    savingsText: "Save ETB4,500.00",
+    coinDiscount: "Extra 2% off with coins",
+    rating: 4.82,
+    reviewCount: 145,
+    isFlashDeal: true,
+    flashEndHours: 10,
     maxOrderLimit: 2,
     minOrderLimit: 1,
-    sku: "MRK-HRD-PMP-012",
-    imageUrl: "https://images.unsplash.com/photo-1581783342308-f792dbdd27c5?w=600&auto=format&fit=crop&q=80",
+    sku: "MRK-ELE-INV-008",
+    imageUrl: "https://images.unsplash.com/photo-1509391365360-2e959784a276?w=600&auto=format&fit=crop&q=80",
     inventories: [
-      { warehouseId: "wh-bt-01", stockQty: 7, lowStockThreshold: 5, allocatedQty: 0 }
+      { warehouseId: "wh-dt-01", stockQty: 6, lowStockThreshold: 5, allocatedQty: 1 }
     ]
   }
 ];

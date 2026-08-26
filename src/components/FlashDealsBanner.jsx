@@ -1,14 +1,15 @@
 import React, { useState, useEffect } from "react";
-import { Zap, Clock, Sparkles, Flame, ArrowRight } from "lucide-react";
+import { Zap, Clock, Sparkles, Flame, Gift, ArrowRight, Coins, Ticket } from "lucide-react";
 import { motion } from "motion/react";
 
-export default function FlashDealsBanner({ flashProducts, onSelectFlashDeal }) {
-  // 8-hour countdown timer
+export default function FlashDealsBanner({ flashProducts, onSelectFlashDeal, onClaimCoupon }) {
+  // Countdown timer for SuperDeals
   const [timeLeft, setTimeLeft] = useState({
-    hours: 7,
-    minutes: 48,
-    seconds: 20
+    hours: 8,
+    minutes: 42,
+    seconds: 15
   });
+  const [couponClaimed, setCouponClaimed] = useState(false);
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -26,95 +27,106 @@ export default function FlashDealsBanner({ flashProducts, onSelectFlashDeal }) {
     return () => clearInterval(timer);
   }, []);
 
-  if (!flashProducts || flashProducts.length === 0) return null;
+  const handleClaim = () => {
+    setCouponClaimed(true);
+    if (onClaimCoupon) onClaimCoupon();
+  };
 
   return (
-    <div className="bg-gradient-to-r from-amber-900 via-stone-900 to-amber-950 text-white rounded-3xl p-6 sm:p-8 shadow-xl relative overflow-hidden my-6 border border-amber-800/40">
-      {/* Subtle Background Amharic Glyph Pattern */}
-      <div className="absolute right-0 top-0 bottom-0 w-1/3 opacity-5 pointer-events-none flex items-center justify-center font-serif text-9xl font-black select-none">
-        መርካቶ
-      </div>
+    <div className="relative rounded-2xl overflow-hidden shadow-lg my-4 bg-gradient-to-r from-[#ff1e46] via-[#ff2a55] to-[#ff4770] text-white">
+      {/* Decorative background confetti & geometric shapes */}
+      <div className="absolute top-0 right-0 bottom-0 left-0 opacity-15 pointer-events-none bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]" />
 
-      <div className="relative z-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
-        <div className="space-y-3 max-w-xl">
-          <div className="flex items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-600/90 text-white text-xs font-black tracking-wider uppercase shadow-xs">
-              <Flame className="w-3.5 h-3.5 animate-bounce" />
-              Merkato Daily Flash Deals
-            </span>
-            <span className="text-amber-400 text-xs font-semibold flex items-center gap-1">
-              <Sparkles className="w-3.5 h-3.5" />
-              Direct from Artisans & Importers
-            </span>
+      <div className="relative z-10 p-6 sm:p-8 flex flex-col lg:flex-row items-center justify-between gap-6">
+        {/* Left Headline: "Better choices, better prices" (exact from photo) */}
+        <div className="space-y-3 max-w-xl text-center lg:text-left">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/20 backdrop-blur-md text-white text-xs font-bold uppercase tracking-wider">
+            <Sparkles className="w-3.5 h-3.5 text-yellow-300" />
+            <span>AliExpress SuperDeals & Welcome Offers</span>
           </div>
 
-          <h2 className="text-2xl sm:text-3xl font-serif font-black tracking-tight text-amber-50">
-            Specialty Ethiopian Yirgacheffe, Berbere & Habesha Attire
-          </h2>
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white font-sans drop-shadow-sm">
+            Better choices, better prices
+          </h1>
 
-          <p className="text-xs sm:text-sm text-stone-300">
-            Direct stall prices with guaranteed warehouse verification. Limited to 2–3 units per customer to ensure fair community distribution.
+          <p className="text-sm sm:text-base text-white/90 font-medium">
+            Shop trending products with direct Ethiopian Birr (ETB) pricing, 15% VAT included, and fast express delivery.
           </p>
 
-          {/* Countdown Clock Units */}
-          <div className="flex items-center gap-2 pt-1">
-            <span className="text-xs text-amber-300 font-semibold flex items-center gap-1">
-              <Clock className="w-3.5 h-3.5" />
-              Deals Reset In:
-            </span>
-            <div className="flex items-center gap-1.5 font-mono font-bold text-sm">
-              <div className="px-2.5 py-1 rounded-lg bg-black/50 border border-amber-500/30 text-amber-400">
-                {String(timeLeft.hours).padStart(2, "0")}h
-              </div>
-              <span className="text-amber-500 font-bold">:</span>
-              <div className="px-2.5 py-1 rounded-lg bg-black/50 border border-amber-500/30 text-amber-400">
-                {String(timeLeft.minutes).padStart(2, "0")}m
-              </div>
-              <span className="text-amber-500 font-bold">:</span>
-              <div className="px-2.5 py-1 rounded-lg bg-black/50 border border-amber-500/30 text-amber-400">
-                {String(timeLeft.seconds).padStart(2, "0")}s
-              </div>
+          <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-2">
+            {/* SuperDeals Countdown */}
+            <div className="flex items-center gap-2 bg-black/30 backdrop-blur-md px-3 py-1.5 rounded-full text-xs font-bold">
+              <Clock className="w-4 h-4 text-yellow-300 animate-spin" style={{ animationDuration: "12s" }} />
+              <span>Ends in:</span>
+              <span className="font-mono bg-white text-red-600 px-1.5 py-0.5 rounded font-black">
+                {String(timeLeft.hours).padStart(2, "0")}
+              </span>
+              <span>:</span>
+              <span className="font-mono bg-white text-red-600 px-1.5 py-0.5 rounded font-black">
+                {String(timeLeft.minutes).padStart(2, "0")}
+              </span>
+              <span>:</span>
+              <span className="font-mono bg-white text-red-600 px-1.5 py-0.5 rounded font-black">
+                {String(timeLeft.seconds).padStart(2, "0")}
+              </span>
             </div>
+
+            {/* Coupon Claim Button */}
+            <button
+              onClick={handleClaim}
+              disabled={couponClaimed}
+              className={`flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-bold shadow-md transition-all ${
+                couponClaimed
+                  ? "bg-emerald-600 text-white cursor-default"
+                  : "bg-yellow-400 hover:bg-yellow-300 text-neutral-900 active:scale-95"
+              }`}
+            >
+              <Ticket className="w-3.5 h-3.5" />
+              <span>{couponClaimed ? "✓ ETB 150 Coupon Claimed" : "Claim ETB 150 Welcome Coupon"}</span>
+            </button>
           </div>
         </div>
 
-        {/* Featured Mini Carousel in Banner */}
-        <div className="flex gap-3 overflow-x-auto w-full lg:w-auto pb-2 lg:pb-0 no-scrollbar">
-          {flashProducts.slice(0, 3).map((item) => (
-            <motion.div
-              whileHover={{ y: -4, scale: 1.02 }}
-              key={item.id}
-              onClick={() => onSelectFlashDeal && onSelectFlashDeal(item)}
-              className="w-48 sm:w-52 p-3 bg-white/10 backdrop-blur-md rounded-2xl border border-white/15 hover:border-amber-400/60 cursor-pointer flex-shrink-0 transition-all"
-            >
-              <div className="relative rounded-xl overflow-hidden mb-2.5">
-                <img
-                  src={item.imageUrl}
-                  alt={item.title}
-                  className="w-full h-28 object-cover"
-                />
-                <span className="absolute top-2 left-2 bg-red-600 text-white text-[10px] font-black px-2 py-0.5 rounded-md shadow-xs">
-                  Save {Math.round(((item.basePrice - item.salePrice) / item.basePrice) * 100)}%
-                </span>
-                <span className="absolute bottom-2 right-2 bg-black/70 text-amber-300 text-[10px] font-bold px-1.5 py-0.5 rounded">
-                  {item.storeDistrict}
-                </span>
-              </div>
+        {/* Right Preview Flash Deals Carousel (from screenshot) */}
+        {flashProducts && flashProducts.length > 0 && (
+          <div className="flex items-center gap-3 overflow-x-auto no-scrollbar w-full lg:w-auto pb-2 lg:pb-0">
+            {flashProducts.slice(0, 3).map((item) => (
+              <motion.div
+                whileHover={{ y: -4, scale: 1.02 }}
+                key={item.id}
+                onClick={() => onSelectFlashDeal && onSelectFlashDeal(item)}
+                className="w-40 sm:w-44 bg-white rounded-xl p-2.5 text-neutral-900 shadow-md cursor-pointer flex-shrink-0 transition-all border border-white/40 group"
+              >
+                <div className="relative aspect-square rounded-lg overflow-hidden mb-2 bg-neutral-100">
+                  <img
+                    src={item.imageUrl}
+                    alt={item.title}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                  />
+                  <span className="absolute top-1.5 left-1.5 bg-[#ff1e46] text-white text-[10px] font-black px-1.5 py-0.5 rounded">
+                    Save {Math.round(((item.basePrice - item.salePrice) / item.basePrice) * 100)}%
+                  </span>
+                </div>
 
-              <h4 className="text-xs font-bold text-white line-clamp-1">
-                {item.title}
-              </h4>
-              <div className="flex items-baseline justify-between mt-1.5">
-                <span className="text-sm font-black text-amber-400">
-                  ETB {item.salePrice.toLocaleString()}
-                </span>
-                <span className="text-[10px] text-stone-400 line-through">
-                  ETB {item.basePrice.toLocaleString()}
-                </span>
-              </div>
-            </motion.div>
-          ))}
-        </div>
+                <p className="text-[11px] font-semibold line-clamp-1 text-neutral-800 group-hover:text-[#ff1e46] transition-colors">
+                  {item.title}
+                </p>
+
+                <div className="mt-1 flex items-baseline gap-1">
+                  <span className="text-xs font-black text-black">
+                    ETB{Number(item.salePrice || item.basePrice).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                  </span>
+                </div>
+
+                {item.savingsText && (
+                  <p className="text-[10px] font-bold text-[#ff1e46] truncate mt-0.5">
+                    {item.savingsText}
+                  </p>
+                )}
+              </motion.div>
+            ))}
+          </div>
+        )}
       </div>
     </div>
   );
